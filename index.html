@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoreprint · Ravenswood R4</title>
+<style>
+  :root{
+    --accent:#0b6e6e;
+    --ink:#111417;
+    --muted:#5c666d;
+    --faint:#8a949a;
+    --line:#e3e7ea;
+    --panel:#f6f7f8;
+    --track:#eceff1;
+    --amber:#b45309;
+    --grey:#9aa3a8;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:#fff;color:var(--ink);overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* top bar */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:13px 24px;background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+  .nav{display:flex;gap:22px}
+  .nav a{font-size:16px;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .nav a:hover{color:var(--accent)}
+
+  main{max-width:1200px;margin:0 auto;padding:0 24px 40px}
+  [data-section]{scroll-margin-top:72px}
+
+  /* status */
+  .status{max-width:640px;margin:56px auto;padding:0 4px}
+  .status p{font-size:16px;color:var(--muted);margin-top:12px}
+  .sk{height:14px;border-radius:6px;background:#eceff1;margin-bottom:10px;max-width:420px}
+  .sk.short{max-width:240px}
+  .err{font-size:17px;color:var(--ink)}
+  .status .btn{margin-top:14px}
+
+  /* buttons */
+  .btn{
+    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-size:16px;padding:9px 14px;border-radius:8px;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+  }
+  .btn:hover{border-color:#c8d0d4;background:#fafbfb}
+  .btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .btn.active:hover{background:#0a5f5f;border-color:#0a5f5f}
+
+  /* hero */
+  .hero-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:26px 0 18px}
+  .hero-head h1{font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:16px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:24px;align-items:start}
+  @media(max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+
+  .compare{
+    --x:50%;
+    position:relative;aspect-ratio:587/427;width:100%;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e7eaec;
+    touch-action:pan-y;
+  }
+  .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .layer.before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+  .aoi{position:absolute;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(0,0,0,.4);border-radius:2px;z-index:2;pointer-events:none}
+  .aoi.ctl{border-style:dashed}
+  .aoi span{
+    position:absolute;left:-1.5px;top:-23px;background:rgba(255,255,255,.94);color:#111;
+    font-size:14px;line-height:1.2;padding:3px 6px;border-radius:3px;white-space:nowrap;
+  }
+  .handle{
+    position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.22);transform:translateX(-1px);z-index:3;pointer-events:none;
+  }
+  .handle::after{
+    content:"\2039\0020\203A";position:absolute;top:50%;left:50%;
+    width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+    background:#fff;border:1px solid rgba(0,0,0,.14);box-shadow:0 2px 10px rgba(0,0,0,.25);
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;color:#39424a;letter-spacing:1px;
+  }
+  .compare.focus .handle::after{box-shadow:0 0 0 3px var(--accent),0 2px 10px rgba(0,0,0,.25)}
+  .side-label{
+    position:absolute;bottom:10px;z-index:4;pointer-events:none;
+    background:rgba(17,20,23,.78);color:#fff;border-radius:7px;padding:6px 9px;
+    font-size:14px;line-height:1.35;display:flex;flex-direction:column;
+  }
+  .side-label b{font-weight:600;font-size:14px}
+  .side-label .tide{opacity:.8}
+  .side-label.left{left:10px}
+  .side-label.right{right:10px;text-align:right;align-items:flex-end}
+  .range{
+    position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;
+    cursor:ew-resize;z-index:5;-webkit-appearance:none;appearance:none;background:transparent;
+  }
+  .preset-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .hint{margin-top:10px;color:var(--faint);font-size:16px}
+
+  /* rail */
+  .rail{border:1px solid var(--line);border-radius:12px;padding:18px 20px 20px;background:#fff}
+  .rail-pair{font-size:16px;color:var(--muted)}
+  .badge{display:inline-block;margin-top:10px;font-size:16px;padding:3px 10px;border-radius:999px;
+    background:#e8f2f2;color:var(--accent);border:1px solid #cfe3e3}
+  .badge.warn{background:#fdf4e6;color:var(--amber);border-color:#f0dcb9}
+  .big{display:flex;align-items:baseline;gap:8px;margin-top:14px;
+    font-size:58px;line-height:1.02;font-weight:600;letter-spacing:-.035em}
+  .big .unit{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .biglabel{font-size:16px;color:var(--muted);margin-top:6px}
+  .model-line{font-size:16px;color:var(--muted);margin-top:12px}
+  hr.rule{border:0;border-top:1px solid var(--line);margin:16px 0}
+  .ctl-num{font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .ctl-label{font-size:16px;color:var(--muted)}
+  .ctl-note{font-size:16px;color:var(--faint);margin-top:4px}
+  .pair-range{font-size:16px;color:var(--faint);margin-top:14px;max-width:56ch}
+  .gauges{display:flex;align-items:flex-end;gap:18px}
+  .gauge{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .gv{font-size:16px}
+  .gbar{width:40px;height:76px;background:var(--track);border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}
+  .gbar i{display:block;width:100%;height:0;background:var(--accent);border-radius:0 0 5px 5px;transition:height .35s ease}
+  .gl{font-size:14px;color:var(--faint)}
+  .gdelta{margin-left:auto;text-align:right;padding-bottom:22px}
+  .gdelta .num{display:block;font-size:18px;font-weight:600}
+
+  /* trap strip */
+  .strip{
+    margin-top:28px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+    padding:18px 20px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .strip-main{flex:1 1 340px;min-width:0}
+  .trap-num{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .trap-line{font-size:16px;color:var(--muted);margin-top:4px;max-width:72ch}
+  .trap-sub{display:block;margin-top:6px;color:var(--faint);font-size:16px}
+
+  /* how it works */
+  .how{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+  .steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .steps li{display:flex;gap:12px;align-items:flex-start}
+  .step-n{font-size:26px;font-weight:600;color:var(--accent);line-height:1.05;letter-spacing:-.02em}
+  .steps b{display:block;font-size:16px;font-weight:600}
+  .steps p{font-size:16px;color:var(--muted)}
+  @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+  /* sections */
+  .sec{margin-top:38px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .lede{font-size:16px;color:var(--muted);margin-top:4px;max-width:74ch}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+  .key{display:inline-flex;align-items:center;gap:7px}
+  .d{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .d.teal{background:var(--accent)}
+  .d.grey{background:var(--grey)}
+
+  .chart-wrap{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;overflow:hidden}
+  .chart-wrap svg{display:block;width:100%;height:auto}
+
+  .bars{margin-top:18px;display:grid;gap:10px}
+  .bar-row{display:grid;grid-template-columns:132px minmax(0,1fr) 96px;gap:14px;align-items:center}
+  .bar-label{font-size:16px;color:var(--muted)}
+  .track{position:relative;height:22px;background:var(--track);border-radius:5px;overflow:hidden}
+  .track::before{content:"";position:absolute;top:0;bottom:0;left:var(--zero,0%);width:1px;background:#c2cbd0;z-index:2}
+  .fill{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--accent);z-index:1}
+  .fill.naive{background:#b9c2c7}
+  .bar-val{font-size:16px;text-align:right}
+  @media(max-width:640px){
+    .bar-row{grid-template-columns:84px minmax(0,1fr) 84px;gap:8px}
+    .bar-label,.bar-val{font-size:16px}
+  }
+
+  /* shelf */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:16px}
+  .card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .card.selected{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-1px}
+  .thumb{position:relative;aspect-ratio:587/427;background:var(--track)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .seltag{position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;font-size:14px;
+    padding:2px 7px;border-radius:5px;display:none;line-height:1.4}
+  .card.selected .seltag{display:block}
+  .cmeta{padding:10px 12px 4px}
+  .cdate{font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .cstats{font-size:16px;color:var(--muted);margin-top:1px}
+  .cbtns{display:flex;flex-direction:column;gap:6px;padding:8px 12px 12px}
+  .cbtns button{
+    appearance:none;font-size:16px;padding:6px 8px;border-radius:7px;cursor:pointer;
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .cbtns button:hover{border-color:#c8d0d4;color:var(--ink)}
+  .cbtns button.on{background:#e8f2f2;border-color:var(--accent);color:var(--accent)}
+
+  /* publish */
+  .pub-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);gap:24px;margin-top:16px}
+  @media(max-width:900px){.pub-grid{grid-template-columns:minmax(0,1fr)}}
+  .lbl{display:block;font-size:16px;color:var(--muted);margin-bottom:6px}
+  textarea{
+    width:100%;font:inherit;font-size:16px;line-height:1.5;padding:12px 14px;
+    border:1px solid var(--line);border-radius:10px;resize:vertical;color:var(--ink);background:#fff;
+  }
+  textarea:focus{outline:2px solid var(--accent);outline-offset:-2px;border-color:var(--accent)}
+  .facts-block{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;font-size:16px;color:var(--muted)}
+  .facts-label{display:block;font-size:14px;color:var(--faint);margin-bottom:4px}
+  .pub-actions{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+  .copied{font-size:16px;color:var(--accent)}
+  .prov{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  .prow{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:6px 0;font-size:16px}
+  .pkey{color:var(--faint)}
+  .pval{color:var(--ink);overflow-wrap:anywhere}
+  .card-preview{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .card-preview img{width:100%;display:block;aspect-ratio:587/427;object-fit:cover;background:var(--track)}
+  .cp-body{padding:14px 16px 18px}
+  .cp-num{font-size:34px;font-weight:600;letter-spacing:-.025em}
+  .cp-cap{font-size:16px;color:var(--muted);margin-top:6px}
+  .cp-facts{font-size:16px;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+
+  footer{max-width:1200px;margin:0 auto;padding:26px 24px 64px;border-top:1px solid var(--line);color:var(--muted)}
+  footer p{font-size:16px;margin:0 0 7px;max-width:96ch}
+  footer b{color:var(--ink);font-weight:600}
+
+  @media(max-width:640px){
+    .topbar{padding:12px 16px}
+    .brand{font-size:17px}
+    .nav{gap:12px}
+    .nav a{font-size:16px}
+    main{padding:0 16px 32px}
+    footer{padding:22px 16px 56px}
+    .hero-head{padding:20px 0 14px}
+    .hero-head h1{font-size:21px}
+    .big{font-size:46px}
+    .big .unit{font-size:16px}
+    .strip{padding:16px}
+    .trap-num{font-size:24px}
+    .aoi span{font-size:14px;padding:2px 5px;top:-21px}
+    .side-label{font-size:14px;padding:5px 7px}
+    .side-label b{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#story">Shoreprint</a>
+  <nav class="nav">
+    <a href="#story">Story</a>
+    <a href="#tide">Tide check</a>
+    <a href="#scenes">Scenes</a>
+    <a href="#publish">Publish</a>
+  </nav>
+</header>
+
+<main>
+  <div id="status" class="status" hidden></div>
+
+  <section id="story" class="hero" data-section hidden>
+    <div class="hero-head">
+      <h1 id="siteName">Ravenswood R4 pond</h1>
+      <p class="sub">San Francisco Bay · levee breached <span id="breachLabel">2023-12-13</span> · 300 acres reconnected to the tide</p>
+    </div>
+
+    <div class="hero-grid">
+      <div class="stage">
+        <div class="compare" id="compare">
+          <img id="imgAfter" class="layer after" alt="" draggable="false">
+          <img id="imgBefore" class="layer before" alt="" draggable="false">
+          <div class="aoi r4" style="left:25%;top:57%;width:27%;height:22%"><span>R4 pond</span></div>
+          <div class="aoi ctl" style="left:53%;top:18%;width:29%;height:30%"><span>Control marsh</span></div>
+          <div class="handle" id="handle"></div>
+          <div class="side-label left" id="labelBefore"></div>
+          <div class="side-label right" id="labelAfter"></div>
+          <input class="range" id="divider" type="range" min="0" max="100" step="0.5" value="50"
+                 aria-label="Before and after divider position">
+        </div>
+        <div class="preset-btns">
+          <button class="btn" id="btnMatched" type="button" aria-pressed="false">Compare at similar tides</button>
+          <button class="btn" id="btnTrap" type="button" aria-pressed="false">See what happens at different tides</button>
+        </div>
+        <p class="hint">Drag the divider, or focus it and use the arrow keys.</p>
+      </div>
+
+      <aside class="rail">
+        <div class="rail-pair num" id="railPair">—</div>
+        <div class="badge" id="badge">Tide-matched</div>
+        <div class="big"><span class="num" id="bigNum">+0.0</span><span class="unit">percentage points</span></div>
+        <div class="biglabel">R4 pond open water, observed in this pair</div>
+        <div class="model-line" id="modelLine">Pre-breach tide model estimate +0.0 pp</div>
+
+        <hr class="rule">
+
+        <div class="ctl-num num" id="ctlNum">+0.0 pp</div>
+        <div class="ctl-label">observed at the control marsh in this pair</div>
+        <div class="ctl-note" id="ctlNote">No tide correction applied to this control value.</div>
+
+        <hr class="rule">
+
+        <div class="gauges">
+          <div class="gauge">
+            <span class="gv num" id="gvB">0.00 m</span>
+            <div class="gbar"><i id="gbB"></i></div>
+            <span class="gl">Before</span>
+          </div>
+          <div class="gauge">
+            <span class="gv num" id="gvA">0.00 m</span>
+            <div class="gbar"><i id="gbA"></i></div>
+            <span class="gl">After</span>
+          </div>
+          <div class="gdelta">
+            <span class="num" id="gDelta">0.00 m</span>
+            <span class="gl">tide gap</span>
+          </div>
+        </div>
+
+        <p class="pair-range num" id="pairRange"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="trap" class="strip" data-section hidden>
+    <div class="strip-main">
+      <div class="trap-num num" id="trapNum">—</div>
+      <p class="trap-line" id="trapText">The trap pair is not in this dataset.</p>
+    </div>
+  </section>
+
+  <section class="how" data-section hidden>
+    <h2>How the check works</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-n">1</span>
+        <div><b>Pick two scenes</b><p>Any two dates from the shelf below.</p></div>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <div><b>Match the tide</b><p>Compare the NOAA gauge sample at 19:00 UTC for each overpass.</p></div>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <div><b>Read the control</b><p>The untouched marsh shows how much of the shift is site-wide.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="tide" class="sec" data-section hidden>
+    <div class="sec-head">
+      <h2>Tide check</h2>
+      <div class="legend">
+        <span class="key"><i class="d teal"></i>R4 pond</span>
+        <span class="key"><i class="d grey"></i>Control marsh</span>
+      </div>
+    </div>
+    <p class="lede">One dot per scene: water fraction against the NOAA 19:00 UTC tide sample. Hollow marks before the breach, filled after. The selected pair is ringed.</p>
+    <div class="chart-wrap" id="chartWrap">
+      <svg id="chart" role="img" aria-label="Scatter chart of water fraction against tide height"></svg>
+    </div>
+    <div class="bars">
+      <div class="bar-row">
+        <span class="bar-label">Observed</span>
+        <div class="track"><span class="fill naive" id="barNaive"></span></div>
+        <span class="bar-val num" id="valNaive">+0.0 pp</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Model estimate</span>
+        <div class="track"><span class="fill" id="barVerified"></span></div>
+        <span class="bar-val num" id="valVerified">+0.0 pp</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" class="sec" data-section hidden>
+    <div class="sec-head">
+      <h2>Scenes</h2>
+      <p class="lede"><span id="sceneCount">13</span> overpasses. Set any two as the comparison.</p>
+    </div>
+    <div class="grid" id="shelfGrid"></div>
+  </section>
+
+  <section id="publish" class="sec" data-section hidden>
+    <h2>Publish</h2>
+    <div class="pub-grid">
+      <div>
+        <label class="lbl" for="caption">Caption</label>
+        <textarea id="caption" rows="8" spellcheck="false"></textarea>
+        <div class="facts-block">
+          <span class="facts-label">Generated facts from the selected pair</span>
+          <div id="factsBlock"></div>
+        </div>
+        <div class="pub-actions">
+          <button class="btn" id="btnCopy" type="button">Copy story card</button>
+          <button class="btn" id="btnShare" type="button">Copy share link</button>
+          <span class="copied" id="copied"></span>
+        </div>
+        <div class="prov" id="provenance"></div>
+      </div>
+      <div>
+        <div class="card-preview">
+          <img id="cardImg" alt="">
+          <div class="cp-body">
+            <div class="cp-num num" id="cardNum">+0.0 pp</div>
+            <div class="cp-cap" id="cardText"></div>
+            <div class="cp-facts num" id="cardFacts"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Method.</b> Water fraction is MNDWI inside two fixed boxes on the Sentinel-2 crop, using 10 m green / 20 m SWIR1 bands. The tide reading is the NOAA hourly sample at 19:00 UTC; the Sentinel-2 overpass is about 19:04 UTC. The tide correction is a straight-line fit of water fraction against tide on the scenes before the breach.</p>
+  <p><b>Limits.</b> 10 m green / 20 m SWIR1 bands, one usable overpass per date, and clouds that are masked rather than modelled. The correction assumes the tide response stays linear, and the control marsh is a neighbouring site, not a true control.</p>
+  <p><b>Sources.</b> Sentinel-2 AWS Open Data · NOAA CO-OPS 9414523 · USFWS. Static judging build on Amplify hosting; backend definitions in repo.</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var DEFAULT_PAIR = ['2023-11-20', '2024-02-28'];
+  var TRAP_PAIR = ['2023-11-25', '2024-06-27'];
+  var ACCENT = '#0b6e6e';
+  var GREY = '#9aa3a8';
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  var state = {
+    site: {},
+    scenes: [],
+    breach: '2023-12-13',
+    before: null,
+    after: null,
+    divider: 50,
+    caption: '',
+    captionDirty: false
+  };
+
+  var slopeR4 = 0;
+  var slopeCtl = 0;
+  var preCount = 0;
+
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function fmtDate(iso){
+    if(!iso) return '';
+    var p = String(iso).split('-');
+    if(p.length < 3) return iso;
+    return MONTHS[(+p[1]) - 1] + ' ' + (+p[2]) + ', ' + p[0];
+  }
+  function pp(v){ return (v >= 0 ? '+' : '') + v.toFixed(1) + ' pp'; }
+  function tideFmt(v){ return Number(v).toFixed(2) + ' m'; }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function byDate(d){
+    for(var i = 0; i < state.scenes.length; i++){
+      if(state.scenes[i].date === d) return state.scenes[i];
+    }
+    return null;
+  }
+
+  function defaultCaptionProse(){
+    return 'Open water inside the pond footprint changed across this pair. The tide check and the nearby control marsh show how much of the scene difference may come from the tide and from site-wide change.';
+  }
+
+  function factsLine(){
+    var a = state.before, b = state.after;
+    if(!a || !b) return '';
+    var st = pairStats(a, b);
+    return 'Observed R4 change ' + pp(st.naive) +
+      '; pre-breach tide model estimate ' + pp(st.verified) +
+      '; control marsh ' + pp(st.ctlNaive) + ' observed; tide gap ' +
+      Math.abs(st.dTide).toFixed(2) + ' m.';
+  }
+
+  function b64urlEncode(str){
+    return btoa(unescape(encodeURIComponent(str)))
+      .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function b64urlDecode(str){
+    str = str.replace(/-/g,'+').replace(/_/g,'/');
+    while(str.length % 4) str += '=';
+    return decodeURIComponent(escape(atob(str)));
+  }
+
+  function applyHashState(){
+    var hash = window.location.hash || '';
+    if(hash.indexOf('#s=') !== 0) return;
+    var payload;
+    try {
+      payload = JSON.parse(b64urlDecode(hash.slice(3)));
+    } catch(e) {
+      return;
+    }
+    var a = byDate(payload.before);
+    var b = byDate(payload.after);
+    if(a && b && a.id !== b.id){
+      state.before = a;
+      state.after = b;
+    }
+    if(typeof payload.caption === 'string'){
+      state.caption = payload.caption;
+      state.captionDirty = true;
+    }
+  }
+
+  /* ---------- statistics ---------- */
+
+  function fitSlope(list, key){
+    var n = list.length;
+    if(n < 3) return 0;
+    var mx = 0, my = 0, i;
+    for(i = 0; i < n; i++){ mx += list[i].tide; my += list[i][key]; }
+    mx /= n; my /= n;
+    var num = 0, den = 0, dx;
+    for(i = 0; i < n; i++){
+      dx = list[i].tide - mx;
+      num += dx * (list[i][key] - my);
+      den += dx * dx;
+    }
+    if(den < 1e-9) return 0;
+    return num / den;
+  }
+
+  function clampSlope(s){
+    if(!isFinite(s)) return 0;
+    return Math.max(-0.6, Math.min(0.6, s));
+  }
+
+  function pairStats(a, b){
+    var dTide = b.tide - a.tide;
+    var naive = (b.r4 - a.r4) * 100;
+    var verified = naive - slopeR4 * dTide * 100;
+    var ctlNaive = (b.control_marsh - a.control_marsh) * 100;
+    var ctlVerified = ctlNaive - slopeCtl * dTide * 100;
+    return {
+      dTide: dTide,
+      naive: naive,
+      verified: verified,
+      ctlNaive: ctlNaive,
+      ctlVerified: ctlVerified,
+      matched: Math.abs(dTide) <= 0.15
+    };
+  }
+
+  function niceTicks(min, max, count){
+    if(!(max > min)) return [min];
+    var span = max - min;
+    var step0 = span / Math.max(1, count);
+    var mag = Math.pow(10, Math.floor(Math.log(step0) / Math.LN10));
+    var norm = step0 / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+    var start = Math.ceil(min / step - 1e-9) * step;
+    var out = [];
+    for(var v = start; v <= max + step * 1e-6 && out.length < 14; v += step){
+      out.push(+v.toFixed(6));
+    }
+    return out;
+  }
+
+  /* ---------- render ---------- */
+
+  function renderAll(){
+    if(!state.captionDirty) state.caption = defaultCaptionProse();
+    renderStage();
+    renderRail();
+    renderChart();
+    renderBars();
+    renderTrap();
+    renderShelfState();
+    renderPublish();
+  }
+
+  function renderStage(){
+    var a = state.before, b = state.after;
+    if(!a || !b) return;
+
+    var iA = $('#imgAfter'), iB = $('#imgBefore');
+    iA.style.visibility='visible'; if(iA.getAttribute('src') !== b.image) iA.src = b.image;
+    iB.style.visibility='visible'; if(iB.getAttribute('src') !== a.image) iB.src = a.image;
+    iA.alt = 'Satellite crop, ' + fmtDate(b.date);
+    iB.alt = 'Satellite crop, ' + fmtDate(a.date);
+
+    $('#labelBefore').innerHTML =
+      '<b>Before</b><span class="num">' + esc(fmtDate(a.date)) + '</span>' +
+      '<span class="tide num">tide ' + tideFmt(a.tide) + '</span>';
+    $('#labelAfter').innerHTML =
+      '<b>After</b><span class="num">' + esc(fmtDate(b.date)) + '</span>' +
+      '<span class="tide num">tide ' + tideFmt(b.tide) + '</span>';
+
+    $('#compare').style.setProperty('--x', state.divider + '%');
+    var rg = $('#divider');
+    if(rg && +rg.value !== state.divider) rg.value = state.divider;
+  }
+
+  function renderRail(){
+    var a = state.before, b = state.after;
+    if(!a || !b) return;
+    var st = pairStats(a, b);
+
+    $('#railPair').textContent = fmtDate(a.date) + ' \u2192 ' + fmtDate(b.date);
+
+    var badge = $('#badge');
+    if(st.matched){
+      badge.className = 'badge';
+      badge.textContent = 'Tide-matched · gap ' + Math.abs(st.dTide).toFixed(2) + ' m';
+    } else {
+      badge.className = 'badge warn';
+      badge.textContent = 'Tide mismatch · gap ' + Math.abs(st.dTide).toFixed(2) + ' m';
+    }
+
+    $('#bigNum').textContent = pp(st.naive).replace(' pp', '');
+    $('#modelLine').textContent = 'Pre-breach tide model estimate ' + pp(st.verified);
+
+    $('#ctlNum').textContent = pp(st.ctlNaive);
+    $('#ctlNote').textContent = 'No tide correction applied to this control value.';
+
+    var maxT = 0.5;
+    state.scenes.forEach(function(s){ if(s.tide > maxT) maxT = s.tide; });
+
+    $('#gvB').textContent = tideFmt(a.tide);
+    $('#gvA').textContent = tideFmt(b.tide);
+    $('#gbB').style.height = Math.max(3, (a.tide / maxT) * 100) + '%';
+    $('#gbA').style.height = Math.max(3, (b.tide / maxT) * 100) + '%';
+    $('#gDelta').textContent = Math.abs(st.dTide).toFixed(2) + ' m';
+
+    renderPairRange();
+  }
+
+  function renderPairRange(){
+    var values = [];
+    var selectedA = state.before, selectedB = state.after;
+    for(var i = 0; i < state.scenes.length; i++){
+      for(var j = i + 1; j < state.scenes.length; j++){
+        var a = state.scenes[i], b = state.scenes[j];
+        if(!(a.date < state.breach && b.date >= state.breach)) continue;
+        if(Math.abs(b.tide - a.tide) > 0.15) continue;
+        if(selectedA && selectedB && (
+          (a.id === selectedA.id && b.id === selectedB.id) ||
+          (a.id === selectedB.id && b.id === selectedA.id)
+        )) continue;
+        values.push((b.r4 - a.r4) * 100);
+      }
+    }
+    var el = $('#pairRange');
+    if(!el) return;
+    if(!values.length){
+      el.textContent = 'No other tide-matched pairs span the breach in this dataset.';
+      return;
+    }
+    var min = Math.min.apply(null, values);
+    var max = Math.max.apply(null, values);
+    el.textContent = 'Other tide-matched pairs spanning the breach (|tide gap| ≤ 0.15 m): ' +
+      values.length + '; observed R4 change ranges ' + pp(min) + ' to ' + pp(max) + '.';
+  }
+
+  function renderBars(){
+    var a = state.before, b = state.after;
+    if(!a || !b) return;
+    var st = pairStats(a, b);
+
+    var lo = Math.min(0, st.naive, st.verified) * 1.15;
+    var hi = Math.max(0, st.naive, st.verified) * 1.15;
+    if(hi - lo < 0.8){ hi = Math.max(hi, 0.5); lo = Math.min(lo, -0.5); }
+    var span = (hi - lo) || 1;
+    var zero = (0 - lo) / span * 100;
+
+    function place(el, v){
+      var pos = (v - lo) / span * 100;
+      var left = Math.min(pos, zero);
+      var width = Math.abs(pos - zero);
+      el.style.left = left + '%';
+      el.style.width = Math.max(width, 0.6) + '%';
+    }
+
+    var bn = $('#barNaive'), bv = $('#barVerified');
+    place(bn, st.naive);
+    place(bv, st.verified);
+    bn.parentNode.style.setProperty('--zero', zero + '%');
+    bv.parentNode.style.setProperty('--zero', zero + '%');
+
+    $('#valNaive').textContent = pp(st.naive);
+    $('#valVerified').textContent = pp(st.verified);
+  }
+
+  function renderTrap(){
+    var a = byDate(TRAP_PAIR[0]);
+    var b = byDate(TRAP_PAIR[1]);
+    var btnTrap = $('#btnTrap');
+    var btnMatched = $('#btnMatched');
+    if(!a || !b){
+      $('#trapText').textContent = 'The trap pair is not in this dataset.';
+      $('#trapNum').textContent = '—';
+      return;
+    }
+    var st = pairStats(a, b);
+    var gap = Math.abs(st.dTide).toFixed(2);
+    $('#trapNum').textContent = pp(st.naive);
+    $('#trapText').innerHTML =
+      'observed, ' + esc(gap) + ' m tide gap — a poor comparison.' +
+      '<br><span class="trap-sub">Pre-breach model estimate ' + esc(pp(st.verified)) + '; the season also differs.</span>';
+
+    var da = byDate(DEFAULT_PAIR[0]);
+    var db = byDate(DEFAULT_PAIR[1]);
+    var isTrap = state.before.id === a.id && state.after.id === b.id;
+    var isMatched = !!da && !!db && state.before.id === da.id && state.after.id === db.id;
+    btnTrap.classList.toggle('active', isTrap);
+    btnMatched.classList.toggle('active', isMatched);
+    btnTrap.setAttribute('aria-pressed', isTrap ? 'true' : 'false');
+    btnMatched.setAttribute('aria-pressed', isMatched ? 'true' : 'false');
+  }
+
+  function renderChart(){
+    var svg = $('#chart');
+    var wrap = $('#chartWrap');
+    if(!svg || !wrap || !state.scenes.length) return;
+
+    var W = Math.round(wrap.clientWidth - 20);
+    if(W < 200) return;
+    var narrow = W < 620;
+    var H = Math.round(Math.max(300, Math.min(440, W * 0.58)));
+    var padL = narrow ? 48 : 62;
+    var padR = narrow ? 96 : 132;
+    var padT = 18;
+    var padB = 56;
+    var iw = Math.max(90, W - padL - padR);
+    var ih = Math.max(120, H - padT - padB);
+
+    var tides = state.scenes.map(function(s){ return s.tide; });
+    var tmin = Math.min.apply(null, tides);
+    var tmax = Math.max.apply(null, tides);
+    var tpad = Math.max(0.06, (tmax - tmin) * 0.1);
+    var x0 = tmin - tpad, x1 = tmax + tpad;
+
+    var vals = [];
+    state.scenes.forEach(function(s){ vals.push(s.r4, s.control_marsh); });
+    var vmin = Math.min.apply(null, vals);
+    var vmax = Math.max.apply(null, vals);
+    var vpad = Math.max(0.04, (vmax - vmin) * 0.15);
+    var y0 = Math.max(0, vmin - vpad);
+    var y1 = Math.min(1, vmax + vpad);
+    y0 = Math.floor(y0 * 20) / 20;
+    y1 = Math.ceil(y1 * 20) / 20;
+    if(y1 - y0 < 0.15){ y1 = Math.min(1, y0 + 0.15); }
+    if(y1 <= y0){ y0 = 0; y1 = 1; }
+
+    function X(t){ return padL + (t - x0) / (x1 - x0) * iw; }
+    function Y(v){ return padT + (1 - (v - y0) / (y1 - y0)) * ih; }
+
+    var xTicks = niceTicks(x0, x1, narrow ? 4 : 5);
+    var yTicks = niceTicks(y0, y1, 5);
+
+    var out = '';
+    out += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
+
+    yTicks.forEach(function(t){
+      var y = Y(t).toFixed(1);
+      out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (padL + iw) + '" y2="' + y + '" stroke="#eceff1" stroke-width="1"/>';
+      out += '<text x="' + (padL - 10) + '" y="' + (+y + 5) + '" text-anchor="end" font-size="15" fill="#5c666d" font-family="inherit">' + Math.round(t * 100) + '%</text>';
+    });
+
+    xTicks.forEach(function(t){
+      var x = X(t).toFixed(1);
+      out += '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (padT + ih) + '" stroke="#f4f6f7" stroke-width="1"/>';
+      out += '<text x="' + x + '" y="' + (padT + ih + 25) + '" text-anchor="middle" font-size="15" fill="#5c666d" font-family="inherit">' + t.toFixed(1) + '</text>';
+    });
+
+    out += '<line x1="' + padL + '" y1="' + (padT + ih) + '" x2="' + (padL + iw) + '" y2="' + (padT + ih) + '" stroke="#d7dde0" stroke-width="1"/>';
+    out += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + ih) + '" stroke="#d7dde0" stroke-width="1"/>';
+
+    out += '<text x="' + (padL + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="15" fill="#5c666d" font-family="inherit">NOAA tide sample, 19:00 UTC (m MLLW)</text>';
+    out += '<text x="15" y="' + (padT + ih / 2) + '" transform="rotate(-90 15 ' + (padT + ih / 2) + ')" text-anchor="middle" font-size="15" fill="#5c666d" font-family="inherit">Water fraction</text>';
+
+    function dot(x, y, color, filled){
+      if(filled){
+        return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.6" fill="' + color + '" stroke="#ffffff" stroke-width="1.2"/>';
+      }
+      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.4" fill="#ffffff" stroke="' + color + '" stroke-width="2"/>';
+    }
+
+    state.scenes.forEach(function(s){
+      var pre = s.date < state.breach;
+      out += dot(X(s.tide), Y(s.control_marsh), GREY, !pre);
+    });
+    state.scenes.forEach(function(s){
+      var pre = s.date < state.breach;
+      out += dot(X(s.tide), Y(s.r4), ACCENT, !pre);
+    });
+
+    var A = state.before, B = state.after;
+    out += '<line x1="' + X(A.tide).toFixed(1) + '" y1="' + Y(A.r4).toFixed(1) + '" x2="' + X(B.tide).toFixed(1) + '" y2="' + Y(B.r4).toFixed(1) + '" stroke="' + ACCENT + '" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.4"/>';
+
+    [A, B].forEach(function(s){
+      out += '<circle cx="' + X(s.tide).toFixed(1) + '" cy="' + Y(s.r4).toFixed(1) + '" r="10" fill="none" stroke="' + ACCENT + '" stroke-width="1.5" opacity="0.65"/>';
+      out += '<circle cx="' + X(s.tide).toFixed(1) + '" cy="' + Y(s.control_marsh).toFixed(1) + '" r="10" fill="none" stroke="' + GREY + '" stroke-width="1.5" opacity="0.7"/>';
+    });
+
+    var lx = W - padR + 14;
+    var ly = padT + ih * 0.32;
+    out += '<circle cx="' + (lx + 6) + '" cy="' + ly + '" r="6" fill="#ffffff" stroke="' + ACCENT + '" stroke-width="2.5"/>';
+    out += '<text x="' + (lx + 19) + '" y="' + (ly + 5) + '" font-size="14" fill="#5c666d" font-family="inherit">Before</text>';
+    out += '<circle cx="' + (lx + 6) + '" cy="' + (ly + 32) + '" r="6" fill="' + ACCENT + '"/>';
+    out += '<text x="' + (lx + 19) + '" y="' + (ly + 37) + '" font-size="14" fill="#5c666d" font-family="inherit">After</text>';
+    out += '<text x="' + lx + '" y="' + (ly + 64) + '" font-size="14" fill="#8a949a" font-family="inherit">breach</text>';
+    out += '<text x="' + lx + '" y="' + (ly + 82) + '" font-size="14" fill="#8a949a" font-family="inherit">' + esc(state.breach) + '</text>';
+
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.innerHTML = out;
+  }
+
+  /* ---------- shelf ---------- */
+
+  function buildShelf(){
+    var grid = $('#shelfGrid');
+    grid.innerHTML = '';
+    state.scenes.forEach(function(s){
+      var card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.id = s.id;
+      card.innerHTML =
+        '<div class="thumb">' +
+          '<img loading="lazy" src="' + esc(s.image) + '" alt="Satellite crop, ' + esc(fmtDate(s.date)) + '">' +
+          '<span class="seltag"></span>' +
+        '</div>' +
+        '<div class="cmeta">' +
+          '<div class="cdate num">' + esc(fmtDate(s.date)) + '</div>' +
+          '<div class="cstats num">tide ' + tideFmt(s.tide) + ' · R4 ' + (s.r4 * 100).toFixed(1) + '%</div>' +
+        '</div>' +
+        '<div class="cbtns">' +
+          '<button type="button" data-act="before">Set as Before</button>' +
+          '<button type="button" data-act="after">Set as After</button>' +
+        '</div>';
+      card.addEventListener('click', function(e){
+        var btn = e.target.closest ? e.target.closest('button') : null;
+        if(!btn || !btn.dataset.act) return;
+        setScene(btn.dataset.act, s);
+      });
+      grid.appendChild(card);
+    });
+    $('#sceneCount').textContent = state.scenes.length;
+  }
+
+  function setScene(which, s){
+    if(which === 'before'){
+      if(state.after && s.id === state.after.id) state.after = state.before;
+      state.before = s;
+    } else {
+      if(state.before && s.id === state.before.id) state.before = state.after;
+      state.after = s;
+    }
+    renderAll();
+  }
+
+  function renderShelfState(){
+    $all('.card').forEach(function(card){
+      var id = card.dataset.id;
+      var isB = state.before && state.before.id === id;
+      var isA = state.after && state.after.id === id;
+      card.classList.toggle('selected', isB || isA);
+      var tag = card.querySelector('.seltag');
+      tag.textContent = (isB && isA) ? 'Both' : isB ? 'Before' : isA ? 'After' : '';
+      card.querySelector('[data-act="before"]').classList.toggle('on', isB);
+      card.querySelector('[data-act="after"]').classList.toggle('on', isA);
+    });
+  }
+
+  /* ---------- publish ---------- */
+
+  function provenanceRows(){
+    var a = state.before, b = state.after;
+    if(!a || !b) return [];
+    return [
+      ['Scene A', a.id + ' · ' + a.date + ' · acquisition ~19:04 UTC · gauge sample 19:00 UTC · tide ' + tideFmt(a.tide)],
+      ['Scene B', b.id + ' · ' + b.date + ' · acquisition ~19:04 UTC · gauge sample 19:00 UTC · tide ' + tideFmt(b.tide)],
+      ['Bands', '10 m green / 20 m SWIR1'],
+      ['Method', 'MNDWI water fraction inside fixed AOIs. Tide correction is a linear fit on ' +
+        preCount + ' pre-breach scenes at ' + (Math.abs(slopeR4) * 100).toFixed(0) + ' pp per metre.'],
+      ['Sources', 'Sentinel-2 AWS Open Data · NOAA CO-OPS 9414523 · USFWS']
+    ];
+  }
+
+  function renderProvenance(){
+    var rows = provenanceRows();
+    var html = '';
+    rows.forEach(function(r){
+      html += '<div class="prow"><div class="pkey">' + esc(r[0]) + '</div><div class="pval">' + esc(r[1]) + '</div></div>';
+    });
+    $('#provenance').innerHTML = html;
+  }
+
+  function provenancePlain(){
+    return provenanceRows().map(function(r){ return r[0] + ': ' + r[1]; }).join('\n');
+  }
+
+  function renderPublish(){
+    var a = state.before, b = state.after;
+    if(!a || !b) return;
+    var st = pairStats(a, b);
+    var ta = $('#caption');
+    ta.value = state.caption;
+
+    $('#cardText').textContent = state.caption;
+    $('#cardNum').textContent = pp(st.naive);
+
+    var facts = factsLine();
+    $('#factsBlock').textContent = facts;
+    $('#cardFacts').textContent = facts;
+
+    var img = $('#cardImg');
+    if(img.getAttribute('src') !== b.image) img.src = b.image;
+    img.alt = 'Satellite crop, ' + fmtDate(b.date);
+
+    renderProvenance();
+  }
+
+  /* ---------- copy ---------- */
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ cb(fallbackCopy(text)); });
+    } else {
+      cb(fallbackCopy(text));
+    }
+  }
+
+  /* ---------- loading ---------- */
+
+  function setSections(visible){
+    $all('[data-section]').forEach(function(el){ el.hidden = !visible; });
+  }
+
+  function showLoading(){
+    var el = $('#status');
+    el.hidden = false;
+    el.innerHTML = '<div class="sk"></div><div class="sk short"></div><p>Loading scenes from data.json…</p>';
+    setSections(false);
+  }
+
+  function showError(err){
+    var el = $('#status');
+    el.hidden = false;
+    el.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'err';
+    p.innerHTML = '<b>Could not load data.json.</b> ' + esc(err && err.message ? err.message : 'Unknown error') +
+      '. Check that the file sits next to index.html and that the folder is served over HTTP.';
+    var btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.type = 'button';
+    btn.textContent = 'Retry';
+    btn.addEventListener('click', load);
+    el.appendChild(p);
+    el.appendChild(btn);
+    setSections(false);
+  }
+
+  /* ---------- init ---------- */
+
+  function init(data){
+    state.site = data.site || {};
+    state.breach = state.site.breach || '2023-12-13';
+
+    var scenes = (data.scenes || []).slice().sort(function(a, b){
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    });
+    if(!scenes.length) throw new Error('no scenes found in data.json');
+    state.scenes = scenes;
+
+    var pre = scenes.filter(function(s){ return s.date < state.breach; });
+    preCount = pre.length;
+    var srcList = pre.length >= 3 ? pre : scenes;
+    slopeR4 = clampSlope(fitSlope(srcList, 'r4'));
+    slopeCtl = clampSlope(fitSlope(srcList, 'control_marsh'));
+
+    state.before = byDate(DEFAULT_PAIR[0]) || scenes[0];
+    state.after = byDate(DEFAULT_PAIR[1]) || scenes[scenes.length - 1];
+    if(state.before.id === state.after.id && scenes.length > 1) state.after = scenes[scenes.length - 1];
+
+    state.caption = defaultCaptionProse();
+    state.captionDirty = false;
+    applyHashState();
+
+    if(state.site.name) $('#siteName').textContent = state.site.name;
+    $('#breachLabel').textContent = state.breach;
+
+    $('#status').hidden = true;
+    setSections(true);
+
+    buildShelf();
+    renderAll();
+  }
+
+  function load(){
+    showLoading();
+    fetch('data.json', { cache: 'no-store' })
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(data){
+        try { init(data); }
+        catch(e){ showError(e); }
+      })
+      .catch(function(err){ showError(err); });
+  }
+
+  /* ---------- events ---------- */
+
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if(t && t.tagName === 'IMG'){ t.style.visibility = 'hidden'; }
+  }, true);
+
+  var range = $('#divider');
+  var compare = $('#compare');
+
+  range.addEventListener('input', function(){
+    state.divider = parseFloat(range.value);
+    compare.style.setProperty('--x', state.divider + '%');
+  });
+  range.addEventListener('focus', function(){ compare.classList.add('focus'); });
+  range.addEventListener('blur', function(){ compare.classList.remove('focus'); });
+
+  $('#btnTrap').addEventListener('click', function(){
+    var a = byDate(TRAP_PAIR[0]);
+    var b = byDate(TRAP_PAIR[1]);
+    if(a && b){ state.before = a; state.after = b; renderAll(); }
+  });
+
+  $('#btnMatched').addEventListener('click', function(){
+    var a = byDate(DEFAULT_PAIR[0]);
+    var b = byDate(DEFAULT_PAIR[1]);
+    if(a && b){ state.before = a; state.after = b; renderAll(); }
+  });
+
+  var caption = $('#caption');
+  caption.addEventListener('input', function(){
+    state.caption = caption.value;
+    state.captionDirty = true;
+    $('#cardText').textContent = caption.value;
+  });
+
+  $('#btnCopy').addEventListener('click', function(){
+    var txt = caption.value + '\n\nGenerated facts: ' + factsLine() + '\n\n' + provenancePlain();
+    var out = $('#copied');
+    copyText(txt, function(ok){
+      out.textContent = ok ? 'Copied to clipboard' : 'Copy blocked — select the caption text instead';
+      setTimeout(function(){ out.textContent = ''; }, 2600);
+    });
+  });
+
+  $('#btnShare').addEventListener('click', function(){
+    var payload = {
+      before: state.before.date,
+      after: state.after.date,
+      caption: caption.value
+    };
+    var hash = '#s=' + b64urlEncode(JSON.stringify(payload));
+    var base = location.href.split('#')[0];
+    var url = base + hash;
+    if(history.replaceState) history.replaceState(null, '', hash);
+    var out = $('#copied');
+    copyText(url, function(ok){
+      out.textContent = ok ? 'Share link copied' : 'Copy blocked — copy the URL from the address bar';
+      setTimeout(function(){ out.textContent = ''; }, 2600);
+    });
+  });
+
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){
+      if(state.scenes.length) renderChart();
+    }, 130);
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

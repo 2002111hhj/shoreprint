@@ -1,0 +1,158 @@
+{
+ "site": {
+  "name": "Ravenswood R4 pond, San Francisco Bay",
+  "event": "Levee breached 2023-12-13, 300 acres reconnected (USFWS)",
+  "tide_station": "NOAA CO-OPS 9414523 Redwood City, observed water level at overpass, metres MLLW",
+  "method": "Sentinel-2 L2A (AWS Open Data), MNDWI>0 water fraction, green/SWIR1",
+  "aoi_r4": [
+   -122.17,
+   37.4845,
+   -122.143,
+   37.4925
+  ],
+  "aoi_control": [
+   -122.152,
+   37.496,
+   -122.128,
+   37.51
+  ],
+  "bbox": [
+   -122.188,
+   37.476,
+   -122.122,
+   37.514
+  ]
+ },
+ "scenes": [
+  {
+   "id": "S2B_10SEG_20230921_0_L2A",
+   "date": "2023-09-21",
+   "cloud": 0.321416,
+   "tide": 1.5,
+   "r4": 0.1458,
+   "control_marsh": 0.4826,
+   "control_pond_west": 0.8765,
+   "image": "assets/scenes/2023-09-21.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20231006_0_L2A",
+   "date": "2023-10-06",
+   "cloud": 0.008645,
+   "tide": 1.462,
+   "r4": 0.1387,
+   "control_marsh": 0.5027,
+   "control_pond_west": 0.8706,
+   "image": "assets/scenes/2023-10-06.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20231026_0_L2A",
+   "date": "2023-10-26",
+   "cloud": 0.509507,
+   "tide": 2.601,
+   "r4": 0.1396,
+   "control_marsh": 0.5395,
+   "control_pond_west": 0.8721,
+   "image": "assets/scenes/2023-10-26.jpg"
+  },
+  {
+   "id": "S2B_10SEG_20231120_0_L2A",
+   "date": "2023-11-20",
+   "cloud": 0.005989,
+   "tide": 1.142,
+   "r4": 0.1506,
+   "control_marsh": 0.5385,
+   "control_pond_west": 0.8685,
+   "image": "assets/scenes/2023-11-20.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20231125_0_L2A",
+   "date": "2023-11-25",
+   "cloud": 0.009396,
+   "tide": 2.78,
+   "r4": 0.1912,
+   "control_marsh": 0.5519,
+   "control_pond_west": 0.8926,
+   "image": "assets/scenes/2023-11-25.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20240104_0_L2A",
+   "date": "2024-01-04",
+   "cloud": 11.331147,
+   "tide": 0.944,
+   "r4": 0.2897,
+   "control_marsh": 0.5241,
+   "control_pond_west": 0.8747,
+   "image": "assets/scenes/2024-01-04.jpg"
+  },
+  {
+   "id": "S2B_10SEG_20240228_0_L2A",
+   "date": "2024-02-28",
+   "cloud": 0.004947,
+   "tide": 1.121,
+   "r4": 0.3829,
+   "control_marsh": 0.5393,
+   "control_pond_west": 0.8528,
+   "image": "assets/scenes/2024-02-28.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20240314_0_L2A",
+   "date": "2024-03-14",
+   "cloud": 0.492138,
+   "tide": 0.383,
+   "r4": 0.4176,
+   "control_marsh": 0.5614,
+   "control_pond_west": 0.8583,
+   "image": "assets/scenes/2024-03-14.jpg"
+  },
+  {
+   "id": "S2B_10SEG_20240627_0_L2A",
+   "date": "2024-06-27",
+   "cloud": 3.221058,
+   "tide": -0.029,
+   "r4": 0.0392,
+   "control_marsh": 0.462,
+   "control_pond_west": 0.8831,
+   "image": "assets/scenes/2024-06-27.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20240702_0_L2A",
+   "date": "2024-07-02",
+   "cloud": 0.03276,
+   "tide": 2.025,
+   "r4": 0.2553,
+   "control_marsh": 0.4427,
+   "control_pond_west": 0.8812,
+   "image": "assets/scenes/2024-07-02.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20240930_1_L2A",
+   "date": "2024-09-30",
+   "cloud": 0.017144,
+   "tide": 2.416,
+   "r4": 0.3517,
+   "control_marsh": 0.4745,
+   "control_pond_west": 0.8347,
+   "image": "assets/scenes/2024-09-30.jpg"
+  },
+  {
+   "id": "S2A_10SEG_20241209_0_L2A",
+   "date": "2024-12-09",
+   "cloud": 0.71013,
+   "tide": 1.078,
+   "r4": 0.1559,
+   "control_marsh": 0.4235,
+   "control_pond_west": 0.7923,
+   "image": "assets/scenes/2024-12-09.jpg"
+  },
+  {
+   "id": "S2B_10SEG_20250113_0_L2A",
+   "date": "2025-01-13",
+   "cloud": 0.116041,
+   "tide": 2.794,
+   "r4": 0.3308,
+   "control_marsh": 0.52,
+   "control_pond_west": 0.7893,
+   "image": "assets/scenes/2025-01-13.jpg"
+  }
+ ]
+}
