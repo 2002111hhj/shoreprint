@@ -1,0 +1,329 @@
+{
+ "wadden": {
+  "name": "Wadden Sea, Netherlands",
+  "continent": "Europe",
+  "bbox": [
+   5.9,
+   53.38,
+   6.12,
+   53.52
+  ],
+  "aoi": [
+   6.0,
+   53.42,
+   6.15,
+   53.5
+  ],
+  "note": "Tidal flats and channels south of Schiermonnikoog",
+  "scenes": [
+   {
+    "id": "S2A_MSIL2A_20230614T105031_R051_T31UFV_20240910T000108",
+    "date": "2023-06-14",
+    "datetime": "2023-06-14T10:50:31.024000Z",
+    "cloud": 0.13,
+    "tide_model_m": -1.54,
+    "water": 0.8355,
+    "image": "assets/wadden/2023-06-14.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20230621T103631_R008_T31UFV_20230622T114647",
+    "date": "2023-06-21",
+    "datetime": "2023-06-21T10:36:31.024000Z",
+    "cloud": 13.48,
+    "tide_model_m": 0.89,
+    "water": 0.9187,
+    "image": "assets/wadden/2023-06-21.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20230820T103631_R008_T32ULE_20241023T045441",
+    "date": "2023-08-20",
+    "datetime": "2023-08-20T10:36:31.024000Z",
+    "cloud": 5.11,
+    "tide_model_m": 0.85,
+    "water": 0.8952,
+    "image": "assets/wadden/2023-08-20.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20230902T104631_R051_T31UFV_20230902T210204",
+    "date": "2023-09-02",
+    "datetime": "2023-09-02T10:46:31.024000Z",
+    "cloud": 8.2,
+    "tide_model_m": 0.93,
+    "water": 0.9378,
+    "image": "assets/wadden/2023-09-02.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20230909T103631_R008_T31UGV_20230909T181359",
+    "date": "2023-09-09",
+    "datetime": "2023-09-09T10:36:31.024000Z",
+    "cloud": 0.02,
+    "tide_model_m": -1.04,
+    "water": 0.8325,
+    "image": "assets/wadden/2023-09-09.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20240110T105421_R051_T31UFV_20240110T161540",
+    "date": "2024-01-10",
+    "datetime": "2024-01-10T10:54:21.024000Z",
+    "cloud": 12.67,
+    "tide_model_m": -0.74,
+    "water": 0.8801,
+    "image": "assets/wadden/2024-01-10.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20240201T104159_R008_T31UFV_20240201T164913",
+    "date": "2024-02-01",
+    "datetime": "2024-02-01T10:41:59.024000Z",
+    "cloud": 0.01,
+    "tide_model_m": 1.12,
+    "water": 0.9597,
+    "image": "assets/wadden/2024-02-01.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20240519T105031_R051_T31UFV_20240519T191722",
+    "date": "2024-05-19",
+    "datetime": "2024-05-19T10:50:31.024000Z",
+    "cloud": 11.12,
+    "tide_model_m": -0.95,
+    "water": 0.9177,
+    "image": "assets/wadden/2024-05-19.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20240730T103629_R008_T31UFV_20240730T133131",
+    "date": "2024-07-30",
+    "datetime": "2024-07-30T10:36:29.024000Z",
+    "cloud": 11.74,
+    "tide_model_m": -1.15,
+    "water": 0.817,
+    "image": "assets/wadden/2024-07-30.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20240807T105031_R051_T31UFV_20240807T165407",
+    "date": "2024-08-07",
+    "datetime": "2024-08-07T10:50:31.024000Z",
+    "cloud": 8.78,
+    "tide_model_m": 1.07,
+    "water": 0.8942,
+    "image": "assets/wadden/2024-08-07.jpg"
+   }
+  ]
+ },
+ "ariake": {
+  "name": "Ariake Sea, Japan",
+  "continent": "Asia",
+  "bbox": [
+   130.2,
+   33.05,
+   130.45,
+   33.2
+  ],
+  "aoi": [
+   130.24,
+   33.12,
+   130.38,
+   33.19
+  ],
+  "note": "Japan's largest tidal flats, Saga coast",
+  "scenes": [
+   {
+    "id": "S2B_MSIL2A_20231018T015659_R060_T52SFB_20231019T180300",
+    "date": "2023-10-18",
+    "datetime": "2023-10-18T01:56:59.024000Z",
+    "cloud": 0.66,
+    "tide_model_m": 3.34,
+    "water": 0.57,
+    "image": "assets/ariake/2023-10-18.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20231023T015731_R060_T52SFB_20231023T061423",
+    "date": "2023-10-23",
+    "datetime": "2023-10-23T01:57:31.024000Z",
+    "cloud": 2.42,
+    "tide_model_m": -0.97,
+    "water": 0.4919,
+    "image": "assets/ariake/2023-10-23.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20231107T015859_R060_T52SFB_20240910T094301",
+    "date": "2023-11-07",
+    "datetime": "2023-11-07T01:58:59.024000Z",
+    "cloud": 8.72,
+    "tide_model_m": -0.44,
+    "water": 0.4958,
+    "image": "assets/ariake/2023-11-07.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20231122T020001_R060_T52SFB_20241017T005127",
+    "date": "2023-11-22",
+    "datetime": "2023-11-22T02:00:01.024000Z",
+    "cloud": 0.59,
+    "tide_model_m": -0.99,
+    "water": 0.527,
+    "image": "assets/ariake/2023-11-22.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20240126T015949_R060_T52SFB_20240126T054551",
+    "date": "2024-01-26",
+    "datetime": "2024-01-26T01:59:49.024000Z",
+    "cloud": 7.06,
+    "tide_model_m": 3.11,
+    "water": 0.5675,
+    "image": "assets/ariake/2024-01-26.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20240410T015651_R060_T52SFB_20240410T140238",
+    "date": "2024-04-10",
+    "datetime": "2024-04-10T01:56:51.024000Z",
+    "cloud": 11.05,
+    "tide_model_m": 3.63,
+    "water": 0.571,
+    "image": "assets/ariake/2024-04-10.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20240510T015651_R060_T52SFB_20240510T061939",
+    "date": "2024-05-10",
+    "datetime": "2024-05-10T01:56:51.024000Z",
+    "cloud": 0.0,
+    "tide_model_m": 3.28,
+    "water": 0.5679,
+    "image": "assets/ariake/2024-05-10.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20240927T015651_R060_T52SFB_20240927T050157",
+    "date": "2024-09-27",
+    "datetime": "2024-09-27T01:56:51.024000Z",
+    "cloud": 8.37,
+    "tide_model_m": -0.52,
+    "water": 0.4915,
+    "image": "assets/ariake/2024-09-27.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20241012T015649_R060_T52SFB_20241012T035617",
+    "date": "2024-10-12",
+    "datetime": "2024-10-12T01:56:49.024000Z",
+    "cloud": 2.76,
+    "tide_model_m": -0.73,
+    "water": 0.4829,
+    "image": "assets/ariake/2024-10-12.jpg"
+   },
+   {
+    "id": "S2C_MSIL2A_20250214T015821_R060_T52SFB_20250214T054610",
+    "date": "2025-02-14",
+    "datetime": "2025-02-14T01:58:21.025000Z",
+    "cloud": 1.21,
+    "tide_model_m": 3.41,
+    "water": 0.5696,
+    "image": "assets/ariake/2025-02-14.jpg"
+   }
+  ]
+ },
+ "roebuck": {
+  "name": "Roebuck Bay, Australia",
+  "continent": "Oceania",
+  "bbox": [
+   122.15,
+   -18.05,
+   122.4,
+   -17.9
+  ],
+  "aoi": [
+   122.28,
+   -18.04,
+   122.39,
+   -17.96
+  ],
+  "note": "Broome's 9-metre tides over red mudflats",
+  "scenes": [
+   {
+    "id": "S2B_MSIL2A_20230727T020449_R017_T51KVA_20241016T112040",
+    "date": "2023-07-27",
+    "datetime": "2023-07-27T02:04:49.024000Z",
+    "cloud": 0.37,
+    "tide_model_m": -1.23,
+    "water": 0.677,
+    "image": "assets/roebuck/2023-07-27.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20230826T020449_R017_T51KVA_20241028T003414",
+    "date": "2023-08-26",
+    "datetime": "2023-08-26T02:04:49.024000Z",
+    "cloud": 0.29,
+    "tide_model_m": -1.0,
+    "water": 0.675,
+    "image": "assets/roebuck/2023-08-26.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20230930T020451_R017_T51KVA_20230930T082412",
+    "date": "2023-09-30",
+    "datetime": "2023-09-30T02:04:51.024000Z",
+    "cloud": 0.13,
+    "tide_model_m": 4.65,
+    "water": 0.7117,
+    "image": "assets/roebuck/2023-09-30.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20231030T020441_R017_T51KVA_20231030T071535",
+    "date": "2023-10-30",
+    "datetime": "2023-10-30T02:04:41.024000Z",
+    "cloud": 1.28,
+    "tide_model_m": 4.34,
+    "water": 0.6753,
+    "image": "assets/roebuck/2023-10-30.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20231219T020441_R017_T51KVA_20231220T112826",
+    "date": "2023-12-19",
+    "datetime": "2023-12-19T02:04:41.024000Z",
+    "cloud": 3.17,
+    "tide_model_m": -1.28,
+    "water": 0.6731,
+    "image": "assets/roebuck/2023-12-19.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20240217T020441_R017_T51KVA_20240217T051811",
+    "date": "2024-02-17",
+    "datetime": "2024-02-17T02:04:41.024000Z",
+    "cloud": 10.75,
+    "tide_model_m": -1.28,
+    "water": 0.6835,
+    "image": "assets/roebuck/2024-02-17.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20241019T020309_R017_T51KVA_20241019T035649",
+    "date": "2024-10-19",
+    "datetime": "2024-10-19T02:03:09.024000Z",
+    "cloud": 3.23,
+    "tide_model_m": 4.37,
+    "water": 0.7755,
+    "image": "assets/roebuck/2024-10-19.jpg"
+   },
+   {
+    "id": "S2A_MSIL2A_20241223T020311_R017_T51KVA_20241223T045058",
+    "date": "2024-12-23",
+    "datetime": "2024-12-23T02:03:11.024000Z",
+    "cloud": 5.77,
+    "tide_model_m": -0.91,
+    "water": 0.6744,
+    "image": "assets/roebuck/2024-12-23.jpg"
+   },
+   {
+    "id": "S2C_MSIL2A_20250412T020331_R017_T51KVA_20250412T062113",
+    "date": "2025-04-12",
+    "datetime": "2025-04-12T02:03:31.025000Z",
+    "cloud": 0.01,
+    "tide_model_m": 4.2,
+    "water": 0.7317,
+    "image": "assets/roebuck/2025-04-12.jpg"
+   },
+   {
+    "id": "S2B_MSIL2A_20250427T020309_R017_T51KVA_20250427T034518",
+    "date": "2025-04-27",
+    "datetime": "2025-04-27T02:03:09.024000Z",
+    "cloud": 0.01,
+    "tide_model_m": 4.57,
+    "water": 0.7472,
+    "image": "assets/roebuck/2025-04-27.jpg"
+   }
+  ]
+ }
+}

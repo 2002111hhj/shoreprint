@@ -62,3 +62,14 @@ estimates are labelled as estimates.
 
 AWS Amplify (hosting + Gen 2 backend definitions), Sentinel-2 on AWS Open
 Data, NOAA CO-OPS. Built for AWS Amplify Your Ideas, #personal-expression.
+
+## Shoreprint Global (four continents)
+
+`global.html` extends the same tide check to the Wadden Sea (Netherlands),
+Ariake Sea (Japan) and Roebuck Bay (Australia), alongside Ravenswood R4.
+Scenes are picked at model-tide extremes; water fraction is MNDWI > 0 from
+Sentinel-2 L2A via Microsoft Planetary Computer titiler, sea level is the
+Open-Meteo marine model estimate at overpass (labelled model, not a gauge).
+Tide-water correlation: Wadden r=+0.77, Ariake r=+0.94, Roebuck r=+0.73
+(10 scenes each). Generator: `pipeline/build_global_pc.py`; data:
+`global-data.json` (also embedded in the page with imagery).
